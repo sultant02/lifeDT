@@ -1,0 +1,348 @@
+{
+  "$schema": "controlled-vocabulary-v1",
+  "version": "1.0.0",
+  "description": "Central controlled vocabulary for all Digital Twins. Every spreadsheet entry is normalized through this vocabulary before being assigned to a DT.",
+  
+  "namespaces": {
+    "clothes": {
+      "description": "Clothing and apparel vocabulary",
+      "categories": {
+        "items": {
+          "description": "Specific clothing items",
+          "entries": [
+            { "id": "clothes_item_001", "label": "Nike Pulli", "brand": "Nike", "category": "Oberkörper", "aliases": ["Nike Hoodie", "Nike Sweatshirt"] },
+            { "id": "clothes_item_002", "label": "Levi's 501", "brand": "Levi's", "category": "Beine", "aliases": ["Levi's Jeans"] },
+            { "id": "clothes_item_003", "label": "Uniqlo T-Shirt", "brand": "Uniqlo", "category": "Oberkörper", "aliases": ["Uniqlo Shirt"] }
+          ]
+        },
+        "categories": {
+          "description": "Body parts clothing is worn on",
+          "entries": [
+            { "id": "clothes_cat_001", "label": "Oberkörper", "aliases": ["shirt", "top", "pulli", "hoodie", "jacke"] },
+            { "id": "clothes_cat_002", "label": "Unterkörper", "aliases": ["unterhose", "boxershorts"] },
+            { "id": "clothes_cat_003", "label": "Beine", "aliases": ["hose", "jeans", "shorts", "jogginghose"] },
+            { "id": "clothes_cat_004", "label": "Schuhe", "aliases": ["sneaker", "boots", "sandale", "turnschuhe"] },
+            { "id": "clothes_cat_005", "label": "Accessoire", "aliases": ["uhr", "kette", "brille", "mütze", "gürtel"] }
+          ]
+        },
+        "colors": {
+          "description": "Color vocabulary with energy mapping",
+          "entries": [
+            { "id": "col_001", "label": "schwarz", "hex": "#000000", "energy": "absorbierend", "mood": "geschlossen" },
+            { "id": "col_002", "label": "weiß", "hex": "#FFFFFF", "energy": "reflektierend", "mood": "offen" },
+            { "id": "col_003", "label": "dunkelblau", "hex": "#00008B", "energy": "ruhig", "mood": "vertrauenswürdig" },
+            { "id": "col_004", "label": "hellblau", "hex": "#ADD8E6", "energy": "klar", "mood": "frisch" },
+            { "id": "col_005", "label": "rot", "hex": "#FF0000", "energy": "aggressiv", "mood": "energisch" },
+            { "id": "col_006", "label": "grau", "hex": "#808080", "energy": "neutral", "mood": "zurückhaltend" },
+            { "id": "col_007", "label": "oliv", "hex": "#808000", "energy": "erdend", "mood": "stabil" },
+            { "id": "col_008", "label": "beige", "hex": "#F5F5DC", "energy": "warm", "mood": "natürlich" }
+          ]
+        },
+        "materials": {
+          "description": "Fabric materials",
+          "entries": [
+            { "id": "mat_001", "label": "Baumwolle", "breathability": "high", "warmth": "medium" },
+            { "id": "mat_002", "label": "Polyester", "breathability": "low", "warmth": "low" },
+            { "id": "mat_003", "label": "Leder", "breathability": "low", "warmth": "high" },
+            { "id": "mat_004", "label": "Wolle", "breathability": "high", "warmth": "high" },
+            { "id": "mat_005", "label": "Leinen", "breathability": "high", "warmth": "low" },
+            { "id": "mat_006", "label": "Denim", "breathability": "medium", "warmth": "medium" }
+          ]
+        },
+        "styles": {
+          "description": "Fashion styles",
+          "entries": [
+            { "id": "sty_001", "label": "sportlich", "formality": "casual", "energy": "aktiv" },
+            { "id": "sty_002", "label": "business", "formality": "formal", "energy": "professionell" },
+            { "id": "sty_003", "label": "casual", "formality": "casual", "energy": "entspannt" },
+            { "id": "sty_004", "label": "elegant", "formality": "formal", "energy": "sophistiziert" },
+            { "id": "sty_005", "label": "streetwear", "formality": "casual", "energy": "expressiv" }
+          ]
+        }
+      }
+    },
+
+    "intake": {
+      "description": "Substances consumed through mouth",
+      "categories": {
+        "substances": {
+          "description": "Specific consumable items",
+          "entries": [
+            { "id": "int_sub_001", "label": "Zigarette", "category": "Rauchen", "defaultAmount": 1, "unit": "Stück" },
+            { "id": "int_sub_002", "label": "Vape", "category": "Rauchen", "defaultAmount": 10, "unit": "Züge" },
+            { "id": "int_sub_003", "label": "Kaffee", "category": "Trinken", "defaultAmount": 200, "unit": "ml" },
+            { "id": "int_sub_004", "label": "Wasser", "category": "Trinken", "defaultAmount": 500, "unit": "ml" },
+            { "id": "int_sub_005", "label": "Bier", "category": "Trinken", "defaultAmount": 500, "unit": "ml", "alcoholContent": 5 },
+            { "id": "int_sub_006", "label": "Proteinshake", "category": "Supplement", "defaultAmount": 30, "unit": "g" }
+          ]
+        },
+        "categories": {
+          "description": "Intake categories",
+          "entries": [
+            { "id": "int_cat_001", "label": "Rauchen", "aliases": ["zigarette", "vape", "joint", "shisha"] },
+            { "id": "int_cat_002", "label": "Essen", "aliases": ["mahlzeit", "snack", "essen"] },
+            { "id": "int_cat_003", "label": "Trinken", "aliases": ["getränk", "wasser", "kaffee", "tee", "bier"] },
+            { "id": "int_cat_004", "label": "Supplement", "aliases": ["vitamin", "protein", "kapsel", "pulver"] },
+            { "id": "int_cat_005", "label": "Medikament", "aliases": ["pille", "tablette", "arznei"] }
+          ]
+        },
+        "units": {
+          "description": "Measurement units for intake",
+          "entries": [
+            { "id": "unit_001", "label": "Stück" },
+            { "id": "unit_002", "label": "ml" },
+            { "id": "unit_003", "label": "g" },
+            { "id": "unit_004", "label": "Tasse" },
+            { "id": "unit_005", "label": "Pulle" },
+            { "id": "unit_006", "label": "Züge" }
+          ]
+        },
+        "impact": {
+          "description": "Physiological impact types",
+          "entries": [
+            { "id": "imp_001", "label": "stimulierend", "examples": ["Kaffee", "Nikotin"] },
+            { "id": "imp_002", "label": "beruhigend", "examples": ["Tee", "Alkohol"] },
+            { "id": "imp_003", "label": "neutral", "examples": ["Wasser"] },
+            { "id": "imp_004", "label": "energiespendend", "examples": ["Proteinshake", "Banane"] }
+          ]
+        }
+      }
+    },
+
+    "body": {
+      "description": "Body movement and posture",
+      "categories": {
+        "movement-types": {
+          "description": "Types of physical movement",
+          "entries": [
+            { "id": "mov_001", "label": "Gehen", "energyExpenditure": "low", "locationRequired": true },
+            { "id": "mov_002", "label": "Sitzen", "energyExpenditure": "none", "locationRequired": true },
+            { "id": "mov_003", "label": "Stehen", "energyExpenditure": "low", "locationRequired": true },
+            { "id": "mov_004", "label": "Sport", "energyExpenditure": "high", "locationRequired": false },
+            { "id": "mov_005", "label": "Tanzen", "energyExpenditure": "high", "locationRequired": false },
+            { "id": "mov_006", "label": "Liegen", "energyExpenditure": "none", "locationRequired": true },
+            { "id": "mov_007", "label": "Gestikulieren", "energyExpenditure": "low", "locationRequired": false }
+          ]
+        },
+        "intensity": {
+          "description": "Movement intensity levels",
+          "entries": [
+            { "id": "int_001", "label": "ruhig", "heartRateZone": "resting" },
+            { "id": "int_002", "label": "leicht", "heartRateZone": "fat-burn" },
+            { "id": "int_003", "label": "mittel", "heartRateZone": "cardio" },
+            { "id": "int_004", "label": "hoch", "heartRateZone": "peak" },
+            { "id": "int_005", "label": "extrem", "heartRateZone": "peak" }
+          ]
+        },
+        "postures": {
+          "description": "Body postures",
+          "entries": [
+            { "id": "pos_001", "label": "aufrecht", "energy": "confident", "spineAlignment": "straight" },
+            { "id": "pos_002", "label": "gebeugt", "energy": "submissive", "spineAlignment": "bent" },
+            { "id": "pos_003", "label": "entspannt", "energy": "open", "spineAlignment": "neutral" },
+            { "id": "pos_004", "label": "angespannt", "energy": "defensive", "spineAlignment": "rigid" },
+            { "id": "pos_005", "label": "gekreuzte Arme", "energy": "closed", "spineAlignment": "neutral" }
+          ]
+        }
+      }
+    },
+
+    "visual": {
+      "description": "Visual input through eyes",
+      "categories": {
+        "types": {
+          "description": "Types of visual input",
+          "entries": [
+            { "id": "vis_001", "label": "Bildschirm", "aliases": ["screen", "monitor", "display", "laptop", "phone"], "defaultBrightness": 350 },
+            { "id": "vis_002", "label": "Natur", "aliases": ["nature", "landschaft", "wald", "see"], "defaultBrightness": 10000 },
+            { "id": "vis_003", "label": "Gesichter", "aliases": ["faces", "people", "menschen"], "defaultBrightness": 500 },
+            { "id": "vis_004", "label": "Stadt", "aliases": ["city", "urban", "straße"], "defaultBrightness": 5000 },
+            { "id": "vis_005", "label": "Kunst", "aliases": ["art", "painting", "museum"], "defaultBrightness": 300 },
+            { "id": "vis_006", "label": "Dunkelheit", "aliases": ["dark", "black", "nacht"], "defaultBrightness": 0 }
+          ]
+        },
+        "strain-levels": {
+          "description": "Eye strain levels",
+          "entries": [
+            { "id": "str_001", "label": "keine", "symptoms": [] },
+            { "id": "str_002", "label": "leicht", "symptoms": ["mild fatigue"] },
+            { "id": "str_003", "label": "mittel", "symptoms": ["dry eyes", "blurred vision"] },
+            { "id": "str_004", "label": "hoch", "symptoms": ["headache", "burning sensation"] },
+            { "id": "str_005", "label": "extrem", "symptoms": ["migraine", "nausea"] }
+          ]
+        }
+      }
+    },
+
+    "auditiv": {
+      "description": "Auditory input through ears",
+      "categories": {
+        "types": {
+          "description": "Types of auditory input",
+          "entries": [
+            { "id": "aud_001", "label": "Musik", "aliases": ["music", "song", "track"], "requiresGenre": true },
+            { "id": "aud_002", "label": "Sprache", "aliases": ["voice", "talk", "conversation", "gespräch"], "requiresTranscript": false },
+            { "id": "aud_003", "label": "Lärm", "aliases": ["noise", "street", "verkehr"], "requiresGenre": false },
+            { "id": "aud_004", "label": "Stille", "aliases": ["silence", "quiet", "ruhe"], "requiresGenre": false },
+            { "id": "aud_005", "label": "Natur", "aliases": ["nature", "birds", "wind", "regen"], "requiresGenre": false },
+            { "id": "aud_006", "label": "Podcast", "aliases": ["podcast", "audiobook", "hörbuch"], "requiresTranscript": true }
+          ]
+        },
+        "genres": {
+          "description": "Music and audio genres",
+          "entries": [
+            { "id": "gen_001", "label": "Techno", "energy": "high", "tempo": "fast" },
+            { "id": "gen_002", "label": "House", "energy": "medium", "tempo": "medium" },
+            { "id": "gen_003", "label": "Hip-Hop", "energy": "high", "tempo": "medium" },
+            { "id": "gen_004", "label": "Rock", "energy": "high", "tempo": "fast" },
+            { "id": "gen_005", "label": "Jazz", "energy": "low", "tempo": "slow" },
+            { "id": "gen_006", "label": "Klassik", "energy": "low", "tempo": "slow" },
+            { "id": "gen_007", "label": "Ambient", "energy": "low", "tempo": "very-slow" },
+            { "id": "gen_008", "label": "Drum and Bass", "energy": "very-high", "tempo": "very-fast" }
+          ]
+        }
+      }
+    },
+
+    "speak": {
+      "description": "Speech output through mouth",
+      "categories": {
+        "types": {
+          "description": "Types of utterances",
+          "entries": [
+            { "id": "spk_001", "label": "Gespräch", "aliases": ["conversation", "talk"], "durationRange": [60, 3600] },
+            { "id": "spk_002", "label": "Telefonat", "aliases": ["phone", "call"], "durationRange": [30, 1800] },
+            { "id": "spk_003", "label": "Meeting", "aliases": ["meeting", "besprechung"], "durationRange": [300, 7200] },
+            { "id": "spk_004", "label": "Präsentation", "aliases": ["presentation", "pitch"], "durationRange": [300, 3600] },
+            { "id": "spk_005", "label": "Monolog", "aliases": ["monologue", "solo"], "durationRange": [10, 300] },
+            { "id": "spk_006", "label": "Gesang", "aliases": ["singing", "song"], "durationRange": [60, 300] }
+          ]
+        },
+        "languages": {
+          "description": "Spoken languages",
+          "entries": [
+            { "id": "lang_001", "label": "Deutsch", "code": "de", "proficiency": "native" },
+            { "id": "lang_002", "label": "English", "code": "en", "proficiency": "fluent" },
+            { "id": "lang_003", "label": "Französisch", "code": "fr", "proficiency": "basic" },
+            { "id": "lang_004", "label": "Spanisch", "code": "es", "proficiency": "basic" }
+          ]
+        },
+        "tones": {
+          "description": "Speech tones",
+          "entries": [
+            { "id": "ton_001", "label": "freundlich", "energySent": "positiv" },
+            { "id": "ton_002", "label": "neutral", "energySent": "neutral" },
+            { "id": "ton_003", "label": "sarkastisch", "energySent": "ambivalent" },
+            { "id": "ton_004", "label": "aggressiv", "energySent": "negativ" },
+            { "id": "ton_005", "label": "ernst", "energySent": "neutral" },
+            { "id": "ton_006", "label": "humorvoll", "energySent": "positiv" }
+          ]
+        }
+      }
+    },
+
+    "nervous-system": {
+      "description": "Nervous system signals",
+      "categories": {
+        "stress-zones": {
+          "description": "Stress level zones",
+          "entries": [
+            { "id": "sz_001", "label": "ruhig", "range": [0, 25], "color": "#22c55e" },
+            { "id": "sz_002", "label": "moderat", "range": [26, 50], "color": "#eab308" },
+            { "id": "sz_003", "label": "hoch", "range": [51, 75], "color": "#f97316" },
+            { "id": "sz_004", "label": "extrem", "range": [76, 100], "color": "#ef4444" }
+          ]
+        }
+      }
+    },
+
+    "emotional": {
+      "description": "Emotional states and moods",
+      "categories": {
+        "moods": {
+          "description": "Mood states",
+          "entries": [
+            { "id": "mood_001", "label": "glücklich", "valence": 0.8, "arousal": 0.7 },
+            { "id": "mood_002", "label": "ruhig", "valence": 0.6, "arousal": 0.2 },
+            { "id": "mood_003", "label": "neutral", "valence": 0.0, "arousal": 0.3 },
+            { "id": "mood_004", "label": "ängstlich", "valence": -0.7, "arousal": 0.8 },
+            { "id": "mood_005", "label": "frustriert", "valence": -0.6, "arousal": 0.7 },
+            { "id": "mood_006", "label": "motiviert", "valence": 0.7, "arousal": 0.8 },
+            { "id": "mood_007", "label": "erschöpft", "valence": -0.3, "arousal": 0.1 }
+          ]
+        }
+      }
+    },
+
+    "laptop": {
+      "description": "Laptop and computer activity",
+      "categories": {
+        "apps": {
+          "description": "Software applications",
+          "entries": [
+            { "id": "app_001", "label": "Visual Studio Code", "category": "coding", "aliases": ["code", "vscode"] },
+            { "id": "app_002", "label": "Brave", "category": "browsing", "aliases": ["brave browser"] },
+            { "id": "app_003", "label": "Safari", "category": "browsing", "aliases": ["safari browser"] },
+            { "id": "app_004", "label": "Terminal", "category": "system", "aliases": ["iterm", "terminal.app"] },
+            { "id": "app_005", "label": "Slack", "category": "communication", "aliases": [] },
+            { "id": "app_006", "label": "Spotify", "category": "media", "aliases": [] },
+            { "id": "app_007", "label": "Figma", "category": "design", "aliases": [] },
+            { "id": "app_008", "label": "Notion", "category": "productivity", "aliases": [] }
+          ]
+        },
+        "activity-types": {
+          "description": "Types of computer activity",
+          "entries": [
+            { "id": "act_001", "label": "coding", "productivity": "high", "cognitiveLoad": "high" },
+            { "id": "act_002", "label": "browsing", "productivity": "low", "cognitiveLoad": "medium" },
+            { "id": "act_003", "label": "communication", "productivity": "medium", "cognitiveLoad": "medium" },
+            { "id": "act_004", "label": "design", "productivity": "high", "cognitiveLoad": "medium" },
+            { "id": "act_005", "label": "writing", "productivity": "high", "cognitiveLoad": "high" },
+            { "id": "act_006", "label": "video", "productivity": "low", "cognitiveLoad": "low" },
+            { "id": "act_007", "label": "music", "productivity": "low", "cognitiveLoad": "low" },
+            { "id": "act_008", "label": "system", "productivity": "low", "cognitiveLoad": "medium" }
+          ]
+        }
+      }
+    }
+  },
+
+  "normalizationRules": {
+    "description": "Rules for normalizing spreadsheet entries through vocabulary",
+    "rules": [
+      {
+        "id": "norm_001",
+        "description": "Color normalization — map common color names to controlled vocabulary",
+        "example": "blau → dunkelblau / hellblau (context-dependent)"
+      },
+      {
+        "id": "norm_002",
+        "description": "Brand normalization — extract brand from item description",
+        "example": "mein blauer Nike Pulli → brand: Nike, item: Nike Pulli, color: dunkelblau"
+      },
+      {
+        "id": "norm_003",
+        "description": "Category inference from item",
+        "example": "Nike Pulli → Oberkörper (auto-inferred from item category)"
+      },
+      {
+        "id": "norm_004",
+        "description": "Time normalization",
+        "example": "18:00 → datetime with today's date"
+      }
+    ]
+  },
+
+  "spreadsheetToDTMapping": {
+    "description": "How spreadsheet columns map to DTs via controlled vocabulary",
+    "columns": [
+      { "spreadsheetColumn": "Zeit", "normalization": "time", "targets": ["all"] },
+      { "spreadsheetColumn": "Was ich anziehe", "normalization": "clothes_item", "targets": ["clothesDT"] },
+      { "spreadsheetColumn": "Was ich rauche", "normalization": "intake_substance", "targets": ["intakeDT"] },
+      { "spreadsheetColumn": "Was ich sehe", "normalization": "visual_type", "targets": ["visualDT"] },
+      { "spreadsheetColumn": "Was ich höre", "normalization": "auditiv_type", "targets": ["auditivDT"] },
+      { "spreadsheetColumn": "Was ich sage", "normalization": "speak_type", "targets": ["speakDT"] },
+      { "spreadsheetColumn": "Wie ich mich bewege", "normalization": "body_movement", "targets": ["body-languageDT"] }
+    ]
+  }
+}

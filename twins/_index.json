@@ -1,0 +1,97 @@
+{
+  "$schema": "dt-index-v1",
+  "version": "1.0.0",
+  "lastUpdated": "2026-04-27",
+  "description": "Index of all Digital Twins. Each entry references a DT config file in this directory.",
+  
+  "twins": [
+    {
+      "id": "nervous-system",
+      "file": "nervous-systemDT.json",
+      "layer": "foundation",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "emotional",
+      "file": "emotionalDT.json",
+      "layer": "emotional",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "intake",
+      "file": "intakeDT.json",
+      "layer": "input",
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "visual",
+      "file": "visualDT.json",
+      "layer": "input",
+      "active": true,
+      "order": 4
+    },
+    {
+      "id": "auditiv",
+      "file": "auditivDT.json",
+      "layer": "input",
+      "active": true,
+      "order": 5
+    },
+    {
+      "id": "speak",
+      "file": "speakDT.json",
+      "layer": "output",
+      "active": true,
+      "order": 6
+    },
+    {
+      "id": "body-language",
+      "file": "body-languageDT.json",
+      "layer": "output",
+      "active": true,
+      "order": 7
+    },
+    {
+      "id": "clothes",
+      "file": "clothesDT.json",
+      "layer": "output",
+      "active": true,
+      "order": 8
+    },
+    {
+      "id": "laptop-use",
+      "file": "laptop-useDT.json",
+      "layer": "output",
+      "active": true,
+      "order": 9,
+      "hasRealDataPipeline": true,
+      "pipelineLocation": "../activity-tracker/"
+    }
+  ],
+
+  "layers": [
+    {
+      "id": "foundation",
+      "label": "Body & Foundation",
+      "description": "Physiological signals — nervous system, metabolism, recovery"
+    },
+    {
+      "id": "input",
+      "label": "Energy In",
+      "description": "What enters through senses — visual, auditory, intake"
+    },
+    {
+      "id": "output",
+      "label": "Energy Out",
+      "description": "What leaves through actions — speech, movement, clothing, digital activity"
+    },
+    {
+      "id": "emotional",
+      "label": "Emotional Regulation",
+      "description": "Mood, anxiety, regulation patterns"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "emotional",
+  "name": "Emotional",
+  "description": "Mood oscillations, anxiety levels, emotional regulation patterns throughout the day.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "mood",
+        "type": "enum",
+        "unit": "mood",
+        "required": true,
+        "controlledVocabulary": "vocab/emotional/moods",
+        "example": "neutral"
+      },
+      {
+        "name": "intensity",
+        "type": "number",
+        "unit": "percent",
+        "required": true,
+        "example": 60
+      },
+      {
+        "name": "anxiety",
+        "type": "number",
+        "unit": "percent",
+        "required": false,
+        "example": 20
+      },
+      {
+        "name": "trigger",
+        "type": "string",
+        "unit": "text",
+        "required": false,
+        "example": "Deadline"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "EmotionalState"],
+    "relationshipType": "HAS_STATE",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "emotionalDT",
+      "mood": "string",
+      "intensity": "float",
+      "anxiety": "float",
+      "trigger": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "emotional",
+    "categories": [
+      {
+        "name": "moods",
+        "entries": [
+          { "id": "mood_001", "label": "glücklich" },
+          { "id": "mood_002", "label": "ruhig" },
+          { "id": "mood_003", "label": "neutral" },
+          { "id": "mood_004", "label": "ängstlich" },
+          { "id": "mood_005", "label": "frustriert" },
+          { "id": "mood_006", "label": "motiviert" },
+          { "id": "mood_007", "label": "erschöpft" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "wave",
+    "themeColor": "#ec4899",
+    "yAxisDomain": [-100, 100],
+    "aggregation": "latest",
+    "displayMode": "mood-wave"
+  },
+
+  "pipeline": {
+    "sources": ["manual-form", "journal-analysis", "voice-tone-analysis"],
+    "updateFrequency": "on-change",
+    "insertMode": "append"
+  }
+}

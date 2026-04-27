@@ -1,0 +1,126 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "laptop-use",
+  "name": "Laptop Use",
+  "description": "Computer activity — apps used, files edited, projects worked on, time allocation. Powered by the ActivityWatch pipeline.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "app",
+        "type": "string",
+        "unit": "app-name",
+        "required": true,
+        "controlledVocabulary": "vocab/laptop/apps",
+        "example": "Visual Studio Code"
+      },
+      {
+        "name": "windowTitle",
+        "type": "string",
+        "unit": "text",
+        "required": false,
+        "example": "Dashboard.tsx — webapp"
+      },
+      {
+        "name": "filePath",
+        "type": "string",
+        "unit": "path",
+        "required": false,
+        "example": "/Users/dev/projects/webapp/src/Dashboard.tsx"
+      },
+      {
+        "name": "projectName",
+        "type": "string",
+        "unit": "project",
+        "required": false,
+        "example": "webapp"
+      },
+      {
+        "name": "url",
+        "type": "string",
+        "unit": "url",
+        "required": false,
+        "example": "https://github.com/user/repo"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "unit": "seconds",
+        "required": true,
+        "example": 1800
+      },
+      {
+        "name": "activityType",
+        "type": "enum",
+        "unit": "category",
+        "required": false,
+        "controlledVocabulary": "vocab/laptop/activity-types",
+        "example": "coding"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "DigitalActivity"],
+    "relationshipType": "USES",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "laptop-useDT",
+      "app": "string",
+      "windowTitle": "string",
+      "filePath": "string",
+      "projectName": "string",
+      "url": "string",
+      "duration": "integer",
+      "activityType": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "laptop",
+    "categories": [
+      {
+        "name": "activity-types",
+        "entries": [
+          { "id": "act_001", "label": "coding" },
+          { "id": "act_002", "label": "browsing" },
+          { "id": "act_003", "label": "communication" },
+          { "id": "act_004", "label": "design" },
+          { "id": "act_005", "label": "writing" },
+          { "id": "act_006", "label": "video" },
+          { "id": "act_007", "label": "music" },
+          { "id": "act_008", "label": "system_administration" }
+        ]
+      },
+      {
+        "name": "apps",
+        "entries": [
+          { "id": "app_001", "label": "Visual Studio Code", "category": "coding" },
+          { "id": "app_002", "label": "Brave", "category": "browsing" },
+          { "id": "app_003", "label": "Safari", "category": "browsing" },
+          { "id": "app_004", "label": "Terminal", "category": "system_administration" },
+          { "id": "app_005", "label": "Slack", "category": "communication" },
+          { "id": "app_006", "label": "Spotify", "category": "music" },
+          { "id": "app_007", "label": "Figma", "category": "design" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "blocks",
+    "themeColor": "#3b82f6",
+    "yAxisDomain": [0, 100],
+    "aggregation": "sum",
+    "displayMode": "activity-blocks"
+  },
+
+  "pipeline": {
+    "sources": ["activitywatch-api"],
+    "updateFrequency": "realtime",
+    "insertMode": "append",
+    "componentRef": "../activity-tracker/src/aw_client.py"
+  }
+}

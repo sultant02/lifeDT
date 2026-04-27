@@ -1,0 +1,157 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "clothes",
+  "name": "Clothes",
+  "description": "What I wear — energy projected outward. Tracks clothing choices, colors, layers, and the energy signature I emit to the world.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "itemName",
+        "type": "string",
+        "unit": "vocabulary-reference",
+        "required": true,
+        "controlledVocabulary": "vocab/clothes/items",
+        "example": "Nike Pulli"
+      },
+      {
+        "name": "category",
+        "type": "enum",
+        "unit": "category",
+        "required": true,
+        "controlledVocabulary": "vocab/clothes/categories",
+        "example": "Oberkörper"
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "unit": "vocabulary-reference",
+        "required": false,
+        "controlledVocabulary": "vocab/clothes/brands",
+        "example": "Nike"
+      },
+      {
+        "name": "color",
+        "type": "string",
+        "unit": "hex|name",
+        "required": true,
+        "controlledVocabulary": "vocab/clothes/colors",
+        "example": "dunkelblau"
+      },
+      {
+        "name": "material",
+        "type": "enum",
+        "unit": "material",
+        "required": false,
+        "controlledVocabulary": "vocab/clothes/materials",
+        "example": "Baumwolle"
+      },
+      {
+        "name": "style",
+        "type": "enum",
+        "unit": "style",
+        "required": false,
+        "controlledVocabulary": "vocab/clothes/styles",
+        "example": "sportlich"
+      },
+      {
+        "name": "layerIndex",
+        "type": "number",
+        "unit": "count",
+        "required": false,
+        "example": 1
+      },
+      {
+        "name": "energyProjection",
+        "type": "enum",
+        "unit": "energy-type",
+        "required": false,
+        "controlledVocabulary": "vocab/energy/types",
+        "example": "geschlossen"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "ClothingItem"],
+    "relationshipType": "WEARS",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "clothesDT",
+      "itemName": "string",
+      "category": "string",
+      "brand": "string",
+      "color": "string",
+      "material": "string",
+      "style": "string",
+      "layerIndex": "integer",
+      "energyProjection": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "clothes",
+    "categories": [
+      {
+        "name": "categories",
+        "entries": [
+          { "id": "cat_001", "label": "Oberkörper", "aliases": ["shirt", "top", "pulli", "hoodie"] },
+          { "id": "cat_002", "label": "Unterkörper", "aliases": ["unterhose", "boxershorts"] },
+          { "id": "cat_003", "label": "Beine", "aliases": ["hose", "jeans", "shorts"] },
+          { "id": "cat_004", "label": "Schuhe", "aliases": ["sneaker", "boots", "sandale"] },
+          { "id": "cat_005", "label": "Accessoire", "aliases": ["uhr", "kette", "brille", "mütze"] }
+        ]
+      },
+      {
+        "name": "colors",
+        "entries": [
+          { "id": "col_001", "label": "schwarz", "hex": "#000000", "energy": "absorbierend" },
+          { "id": "col_002", "label": "weiß", "hex": "#FFFFFF", "energy": "reflektierend" },
+          { "id": "col_003", "label": "dunkelblau", "hex": "#00008B", "energy": "ruhig" },
+          { "id": "col_004", "label": "rot", "hex": "#FF0000", "energy": "aggressiv" },
+          { "id": "col_005", "label": "grau", "hex": "#808080", "energy": "neutral" },
+          { "id": "col_006", "label": "oliv", "hex": "#808000", "energy": "erdend" }
+        ]
+      },
+      {
+        "name": "materials",
+        "entries": [
+          { "id": "mat_001", "label": "Baumwolle" },
+          { "id": "mat_002", "label": "Polyester" },
+          { "id": "mat_003", "label": "Leder" },
+          { "id": "mat_004", "label": "Wolle" },
+          { "id": "mat_005", "label": "Leinen" },
+          { "id": "mat_006", "label": "Seide" },
+          { "id": "mat_007", "label": "Denim" }
+        ]
+      },
+      {
+        "name": "styles",
+        "entries": [
+          { "id": "sty_001", "label": "sportlich" },
+          { "id": "sty_002", "label": "business" },
+          { "id": "sty_003", "label": "casual" },
+          { "id": "sty_004", "label": "elegant" },
+          { "id": "sty_005", "label": "streetwear" },
+          { "id": "sty_006", "label": "outdoor" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "blocks",
+    "themeColor": "#a855f7",
+    "yAxisDomain": [0, 100],
+    "aggregation": "latest",
+    "displayMode": "stacked-layers"
+  },
+
+  "pipeline": {
+    "sources": ["manual-form", "photo-analysis"],
+    "updateFrequency": "on-change",
+    "insertMode": "upsert"
+  }
+}

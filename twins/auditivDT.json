@@ -1,0 +1,125 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "auditiv",
+  "name": "Auditiv",
+  "description": "What energy enters through my ears — music, voices, noise, silence. Auditory input as energy intake.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "soundType",
+        "type": "enum",
+        "unit": "category",
+        "required": true,
+        "controlledVocabulary": "vocab/auditiv/types",
+        "example": "Musik"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "unit": "source",
+        "required": false,
+        "example": "AirPods Pro"
+      },
+      {
+        "name": "volume",
+        "type": "number",
+        "unit": "db",
+        "required": false,
+        "example": 65
+      },
+      {
+        "name": "genre",
+        "type": "string",
+        "unit": "genre",
+        "required": false,
+        "controlledVocabulary": "vocab/auditiv/genres",
+        "example": "Techno"
+      },
+      {
+        "name": "artist",
+        "type": "string",
+        "unit": "artist",
+        "required": false,
+        "example": "Adam Beyer"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "unit": "seconds",
+        "required": true,
+        "example": 2400
+      },
+      {
+        "name": "emotionalImpact",
+        "type": "enum",
+        "unit": "impact",
+        "required": false,
+        "controlledVocabulary": "vocab/energy/impact",
+        "example": "aktivierend"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "AuditoryInput"],
+    "relationshipType": "HEARS",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "auditivDT",
+      "soundType": "string",
+      "source": "string",
+      "volume": "float",
+      "genre": "string",
+      "artist": "string",
+      "duration": "integer",
+      "emotionalImpact": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "auditiv",
+    "categories": [
+      {
+        "name": "types",
+        "entries": [
+          { "id": "aud_001", "label": "Musik", "aliases": ["music", "song"] },
+          { "id": "aud_002", "label": "Sprache", "aliases": ["voice", "talk", "conversation"] },
+          { "id": "aud_003", "label": "Lärm", "aliases": ["noise", "street"] },
+          { "id": "aud_004", "label": "Stille", "aliases": ["silence", "quiet"] },
+          { "id": "aud_005", "label": "Natur", "aliases": ["nature", "birds", "wind"] },
+          { "id": "aud_006", "label": "Podcast", "aliases": ["podcast", "audiobook"] }
+        ]
+      },
+      {
+        "name": "genres",
+        "entries": [
+          { "id": "gen_001", "label": "Techno" },
+          { "id": "gen_002", "label": "House" },
+          { "id": "gen_003", "label": "Hip-Hop" },
+          { "id": "gen_004", "label": "Rock" },
+          { "id": "gen_005", "label": "Jazz" },
+          { "id": "gen_006", "label": "Klassik" },
+          { "id": "gen_007", "label": "Ambient" },
+          { "id": "gen_008", "label": "Drum and Bass" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "wave",
+    "themeColor": "#06b6d4",
+    "yAxisDomain": [0, 100],
+    "aggregation": "avg",
+    "displayMode": "sound-wave"
+  },
+
+  "pipeline": {
+    "sources": ["spotify-api", "microphone-analysis", "manual-form"],
+    "updateFrequency": "realtime",
+    "insertMode": "append"
+  }
+}

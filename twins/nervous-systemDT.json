@@ -1,0 +1,83 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "nervous-system",
+  "name": "Nervous System",
+  "description": "Autonomic nervous system signals — HRV, stress response, sympathetic/parasympathetic balance.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "hrv",
+        "type": "number",
+        "unit": "ms",
+        "required": true,
+        "example": 45
+      },
+      {
+        "name": "stressLevel",
+        "type": "number",
+        "unit": "percent",
+        "required": true,
+        "example": 35
+      },
+      {
+        "name": "restingHr",
+        "type": "number",
+        "unit": "bpm",
+        "required": false,
+        "example": 62
+      },
+      {
+        "name": "recoveryScore",
+        "type": "number",
+        "unit": "percent",
+        "required": false,
+        "example": 78
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "NervousState"],
+    "relationshipType": "HAS_STATE",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "nervous-systemDT",
+      "hrv": "float",
+      "stressLevel": "float",
+      "restingHr": "float",
+      "recoveryScore": "float"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "nervous",
+    "categories": [
+      {
+        "name": "stress-zones",
+        "entries": [
+          { "id": "sz_001", "label": "ruhig", "range": [0, 25] },
+          { "id": "sz_002", "label": "moderat", "range": [26, 50] },
+          { "id": "sz_003", "label": "hoch", "range": [51, 75] },
+          { "id": "sz_004", "label": "extrem", "range": [76, 100] }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "pulse",
+    "themeColor": "#ef4444",
+    "yAxisDomain": [0, 100],
+    "aggregation": "avg",
+    "displayMode": "hrv-pulse"
+  },
+
+  "pipeline": {
+    "sources": ["health-api", "wearable-api"],
+    "updateFrequency": "hourly",
+    "insertMode": "upsert"
+  }
+}

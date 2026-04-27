@@ -1,0 +1,55 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "TEMPLATE",
+  "name": "Template Digital Twin",
+  "description": "Copy this file to create a new Digital Twin. Replace all TEMPLATE placeholders.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "exampleMetric",
+        "type": "number|string|boolean|enum",
+        "unit": "unit-name",
+        "required": true,
+        "controlledVocabulary": "vocab/template/example"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "TEMPLATEEntity"],
+    "relationshipType": "TEMPLATE_RELATION",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "string",
+      "metricName": "value-type"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "template",
+    "categories": [
+      {
+        "name": "exampleCategory",
+        "entries": [
+          { "id": "entry_001", "label": "Entry One", "aliases": ["alias1", "alias2"] }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "pulse|wave|timeline|blocks|heatmap|scatter",
+    "themeColor": "#hex-color",
+    "yAxisDomain": [0, 100],
+    "aggregation": "sum|avg|max|count|latest"
+  },
+
+  "pipeline": {
+    "sources": ["manual-form", "sensor-api", "photo-analysis", "audio-transcription", "spreadsheet-import"],
+    "updateFrequency": "realtime|on-change|hourly|daily",
+    "insertMode": "append|upsert"
+  }
+}

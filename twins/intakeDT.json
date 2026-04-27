@@ -1,0 +1,143 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "intake",
+  "name": "Intake",
+  "description": "What I consume — smoke, eat, drink, supplements. Energy entering the body through mouth.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "substance",
+        "type": "string",
+        "unit": "vocabulary-reference",
+        "required": true,
+        "controlledVocabulary": "vocab/intake/substances",
+        "example": "Zigarette"
+      },
+      {
+        "name": "category",
+        "type": "enum",
+        "unit": "category",
+        "required": true,
+        "controlledVocabulary": "vocab/intake/categories",
+        "example": "Rauchen"
+      },
+      {
+        "name": "amount",
+        "type": "number",
+        "unit": "quantity",
+        "required": false,
+        "example": 1
+      },
+      {
+        "name": "unit",
+        "type": "enum",
+        "unit": "unit",
+        "required": false,
+        "controlledVocabulary": "vocab/intake/units",
+        "example": "Stück"
+      },
+      {
+        "name": "brand",
+        "type": "string",
+        "unit": "vocabulary-reference",
+        "required": false,
+        "controlledVocabulary": "vocab/intake/brands",
+        "example": "Marlboro"
+      },
+      {
+        "name": "nicotineMg",
+        "type": "number",
+        "unit": "mg",
+        "required": false,
+        "example": 0.8
+      },
+      {
+        "name": "energyImpact",
+        "type": "enum",
+        "unit": "impact",
+        "required": false,
+        "controlledVocabulary": "vocab/energy/impact",
+        "example": "stimulierend"
+      },
+      {
+        "name": "moodAfter",
+        "type": "enum",
+        "unit": "mood",
+        "required": false,
+        "controlledVocabulary": "vocab/emotional/states",
+        "example": "ruhig"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "Substance"],
+    "relationshipType": "CONSUMES",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "intakeDT",
+      "substance": "string",
+      "category": "string",
+      "amount": "float",
+      "unit": "string",
+      "brand": "string",
+      "nicotineMg": "float",
+      "energyImpact": "string",
+      "moodAfter": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "intake",
+    "categories": [
+      {
+        "name": "categories",
+        "entries": [
+          { "id": "cat_001", "label": "Rauchen", "aliases": ["zigarette", "vape", "joint"] },
+          { "id": "cat_002", "label": "Essen", "aliases": ["mahlzeit", "snack"] },
+          { "id": "cat_003", "label": "Trinken", "aliases": ["getränk", "wasser", "kaffee"] },
+          { "id": "cat_004", "label": "Supplement", "aliases": ["vitamin", "protein", "kapsel"] },
+          { "id": "cat_005", "label": "Medikament", "aliases": ["pille", "tablette"] }
+        ]
+      },
+      {
+        "name": "substances",
+        "entries": [
+          { "id": "sub_001", "label": "Zigarette", "category": "Rauchen" },
+          { "id": "sub_002", "label": "Vape", "category": "Rauchen" },
+          { "id": "sub_003", "label": "Kaffee", "category": "Trinken" },
+          { "id": "sub_004", "label": "Wasser", "category": "Trinken" },
+          { "id": "sub_005", "label": "Proteinshake", "category": "Supplement" },
+          { "id": "sub_006", "label": "Alkohol", "category": "Trinken" }
+        ]
+      },
+      {
+        "name": "units",
+        "entries": [
+          { "id": "unit_001", "label": "Stück" },
+          { "id": "unit_002", "label": "ml" },
+          { "id": "unit_003", "label": "g" },
+          { "id": "unit_004", "label": "Tasse" },
+          { "id": "unit_005", "label": "Pulle" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "blocks",
+    "themeColor": "#22c55e",
+    "yAxisDomain": [0, 100],
+    "aggregation": "count",
+    "displayMode": "frequency-bars"
+  },
+
+  "pipeline": {
+    "sources": ["manual-form", "health-api"],
+    "updateFrequency": "on-change",
+    "insertMode": "append"
+  }
+}

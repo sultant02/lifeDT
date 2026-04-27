@@ -1,0 +1,133 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "body-language",
+  "name": "Body Language",
+  "description": "When and how I move — posture, gestures, exercise, stillness. Energy expressed through physical motion.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "movementType",
+        "type": "enum",
+        "unit": "category",
+        "required": true,
+        "controlledVocabulary": "vocab/body/movement-types",
+        "example": "Gehen"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "unit": "seconds",
+        "required": true,
+        "example": 1800
+      },
+      {
+        "name": "intensity",
+        "type": "enum",
+        "unit": "level",
+        "required": false,
+        "controlledVocabulary": "vocab/body/intensity",
+        "example": "mittel"
+      },
+      {
+        "name": "posture",
+        "type": "enum",
+        "unit": "posture",
+        "required": false,
+        "controlledVocabulary": "vocab/body/postures",
+        "example": "aufrecht"
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "unit": "place",
+        "required": false,
+        "example": "Büro"
+      },
+      {
+        "name": "steps",
+        "type": "number",
+        "unit": "count",
+        "required": false,
+        "example": 5000
+      },
+      {
+        "name": "energyExpended",
+        "type": "number",
+        "unit": "kcal",
+        "required": false,
+        "example": 200
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "Movement"],
+    "relationshipType": "PERFORMS",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "body-languageDT",
+      "movementType": "string",
+      "duration": "integer",
+      "intensity": "string",
+      "posture": "string",
+      "location": "string",
+      "steps": "integer",
+      "energyExpended": "float"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "body",
+    "categories": [
+      {
+        "name": "movement-types",
+        "entries": [
+          { "id": "mov_001", "label": "Gehen" },
+          { "id": "mov_002", "label": "Sitzen" },
+          { "id": "mov_003", "label": "Stehen" },
+          { "id": "mov_004", "label": "Sport" },
+          { "id": "mov_005", "label": "Tanzen" },
+          { "id": "mov_006", "label": "Liegen" },
+          { "id": "mov_007", "label": "Gestikulieren" }
+        ]
+      },
+      {
+        "name": "intensity",
+        "entries": [
+          { "id": "int_001", "label": "ruhig" },
+          { "id": "int_002", "label": "leicht" },
+          { "id": "int_003", "label": "mittel" },
+          { "id": "int_004", "label": "hoch" },
+          { "id": "int_005", "label": "extrem" }
+        ]
+      },
+      {
+        "name": "postures",
+        "entries": [
+          { "id": "pos_001", "label": "aufrecht" },
+          { "id": "pos_002", "label": "gebeugt" },
+          { "id": "pos_003", "label": "entspannt" },
+          { "id": "pos_004", "label": "angespannt" },
+          { "id": "pos_005", "label": "gekreuzte Arme" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "wave",
+    "themeColor": "#f59e0b",
+    "yAxisDomain": [0, 100],
+    "aggregation": "sum",
+    "displayMode": "activity-wave"
+  },
+
+  "pipeline": {
+    "sources": ["health-api", "manual-form", "accelerometer"],
+    "updateFrequency": "realtime",
+    "insertMode": "append"
+  }
+}

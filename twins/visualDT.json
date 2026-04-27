@@ -1,0 +1,121 @@
+{
+  "$schema": "dt-config-v1",
+  "id": "visual",
+  "name": "Visual",
+  "description": "What energy enters through my eyes — screens, nature, faces, colors, brightness. Visual input as energy intake.",
+  "version": "1.0.0",
+
+  "dataSchema": {
+    "timestampRequired": true,
+    "metrics": [
+      {
+        "name": "visualType",
+        "type": "enum",
+        "unit": "category",
+        "required": true,
+        "controlledVocabulary": "vocab/visual/types",
+        "example": "Bildschirm"
+      },
+      {
+        "name": "source",
+        "type": "string",
+        "unit": "source",
+        "required": false,
+        "example": "MacBook Air"
+      },
+      {
+        "name": "brightness",
+        "type": "number",
+        "unit": "lux|nits",
+        "required": false,
+        "example": 350
+      },
+      {
+        "name": "colorTemperature",
+        "type": "number",
+        "unit": "kelvin",
+        "required": false,
+        "example": 6500
+      },
+      {
+        "name": "dominantColor",
+        "type": "string",
+        "unit": "hex",
+        "required": false,
+        "example": "#3b82f6"
+      },
+      {
+        "name": "duration",
+        "type": "number",
+        "unit": "seconds",
+        "required": true,
+        "example": 3600
+      },
+      {
+        "name": "eyeStrain",
+        "type": "enum",
+        "unit": "level",
+        "required": false,
+        "controlledVocabulary": "vocab/visual/strain-levels",
+        "example": "mittel"
+      }
+    ]
+  },
+
+  "neo4jSchema": {
+    "nodeLabels": ["Person", "VisualInput"],
+    "relationshipType": "SEES",
+    "properties": {
+      "timestamp": "datetime",
+      "dtSource": "visualDT",
+      "visualType": "string",
+      "source": "string",
+      "brightness": "float",
+      "colorTemperature": "float",
+      "dominantColor": "string",
+      "duration": "integer",
+      "eyeStrain": "string"
+    }
+  },
+
+  "controlledVocabulary": {
+    "vocabId": "visual",
+    "categories": [
+      {
+        "name": "types",
+        "entries": [
+          { "id": "vis_001", "label": "Bildschirm", "aliases": ["screen", "monitor", "display"] },
+          { "id": "vis_002", "label": "Natur", "aliases": ["nature", "landschaft"] },
+          { "id": "vis_003", "label": "Gesichter", "aliases": ["faces", "people"] },
+          { "id": "vis_004", "label": "Stadt", "aliases": ["city", "urban"] },
+          { "id": "vis_005", "label": "Kunst", "aliases": ["art", "painting"] },
+          { "id": "vis_006", "label": "Dunkelheit", "aliases": ["dark", "black"] }
+        ]
+      },
+      {
+        "name": "strain-levels",
+        "entries": [
+          { "id": "str_001", "label": "keine" },
+          { "id": "str_002", "label": "leicht" },
+          { "id": "str_003", "label": "mittel" },
+          { "id": "str_004", "label": "hoch" },
+          { "id": "str_005", "label": "extrem" }
+        ]
+      }
+    ]
+  },
+
+  "visualization": {
+    "pattern": "pulse",
+    "themeColor": "#f472b6",
+    "yAxisDomain": [0, 100],
+    "aggregation": "avg",
+    "displayMode": "brightness-pulse"
+  },
+
+  "pipeline": {
+    "sources": ["screen-monitor", "ambient-sensor", "manual-form"],
+    "updateFrequency": "realtime",
+    "insertMode": "append"
+  }
+}

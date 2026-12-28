@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# lifeDT — Personal Operating System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aufgewerteter lifeDT-Prototyp: ein fokussiertes Dashboard für den vollständigen Loop **erfassen → prüfen → bestätigen → steuern → auswerten**.
 
-Currently, two official plugins are available:
+## Funktionen
+- **Heute:** nächster Schritt, 45-Minuten-Fokusmodus, Tagesmetriken und Verlauf
+- **30-Sekunden-Capture:** Text oder Sprache, regelbasierter Vorschlag, explizite Bestätigung
+- **Baustellen:** Ziele, Ich/Agent-Verantwortung, konkrete Schritte und Fortschritt
+- **Energie:** Recovery-/Drive-Check-ins mit Verlauf und regelbasierter Lesart
+- **Prognosen:** Wahrscheinlichkeiten, Auflösung und deterministischer Brier Score
+- **Verlauf:** Volltextsuche und Filter
+- **Daten:** lokale Speicherung, JSON-Export und JSON-Import
+- **PWA:** installierbar, Basis-Offline-Unterstützung, responsive Mobile-Navigation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Grenzen
+Diese Version hat **kein Backend und keinen Graphiti/Neo4j-Sync**. Alle Einträge bleiben im `localStorage` dieses Browsers; Browserdaten löschen entfernt sie. Vorher Backup exportieren. Mitgelieferte Verläufe sind ausdrücklich als Beispieldaten markiert und lassen sich entfernen. Die Capture-Strukturierung ist regelbasiert, nicht LLM-gestützt.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Lokal starten
+```bash
+npm install
+npm run dev
+```
+Produktionsbuild:
+```bash
+npm run build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Struktur
+- `src/App.tsx` — Ansichten und Dashboard-Aktionen
+- `src/components/Capture.tsx` — Capture und Bestätigungs-Gate
+- `src/components/FocusTimer.tsx` — Fokusmodus
+- `src/hooks/useDashboard.ts` — Persistenz und Backup
+- `src/data/initial.ts` — editierbare Start-Baustellen und Beispieldaten
+- `src/types/dashboard.ts` — zentrales Datenmodell
+- `public/` — PWA-Manifest, Service Worker und generierte Icons
+- `scripts/prepare-assets.mjs` — reproduzierbare PWA-Icons beim Install/Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Schriften
+IBM Plex Sans und IBM Plex Mono, IBM / SIL Open Font License 1.1. Lokal über `@fontsource/ibm-plex-sans` und `@fontsource/ibm-plex-mono`.
